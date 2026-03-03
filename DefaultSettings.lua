@@ -223,6 +223,34 @@ return isInstance and (instanceType == "party" or instanceType == "scenario") an
         condition = [[local isInstance, instanceType = IsInInstance()
 return isInstance and (instanceType == "party" or instanceType == "scenario") and UnitAffectingCombat("player") and not IsEncounterInProgress()]],
       },
+      ["025"] = {
+        name = L["Delve"],
+        events = {"ZONE_CHANGED_NEW_AREA", "ACTIVE_DELVE_DATA_UPDATE"},
+        priority = 2,
+        condition = [[local _, _, _, mapID = UnitPosition("player")
+return C_DelvesUI.HasActiveDelve(mapID)]],
+      },
+      ["026"] = {
+        name = L["Delve (Outdoors)"],
+        events = {"ZONE_CHANGED_INDOORS", "ZONE_CHANGED", "ZONE_CHANGED_NEW_AREA", "ACTIVE_DELVE_DATA_UPDATE", "SPELL_UPDATE_USABLE"},
+        priority = 12,
+        condition = [[local _, _, _, mapID = UnitPosition("player")
+return C_DelvesUI.HasActiveDelve(mapID) and IsOutdoors()]],
+      },
+      ["027"] = {
+        name = L["Delve (Combat, Boss)"],
+        events = {"PLAYER_REGEN_DISABLED", "PLAYER_REGEN_ENABLED", "ZONE_CHANGED_NEW_AREA", "ENCOUNTER_START", "ENCOUNTER_END", "INSTANCE_ENCOUNTER_ENGAGE_UNIT", "ACTIVE_DELVE_DATA_UPDATE"},
+        priority = 302,
+        condition = [[local _, _, _, mapID = UnitPosition("player")
+return C_DelvesUI.HasActiveDelve(mapID) and UnitAffectingCombat("player") and IsEncounterInProgress()]],
+      },
+      ["028"] = {
+        name = L["Delve (Combat, Trash)"],
+        events = {"PLAYER_REGEN_DISABLED", "PLAYER_REGEN_ENABLED", "ZONE_CHANGED_NEW_AREA", "ENCOUNTER_START", "ENCOUNTER_END", "INSTANCE_ENCOUNTER_ENGAGE_UNIT", "ACTIVE_DELVE_DATA_UPDATE"},
+        priority = 202,
+        condition = [[local _, _, _, mapID = UnitPosition("player")
+return C_DelvesUI.HasActiveDelve(mapID) and UnitAffectingCombat("player") and not IsEncounterInProgress()]],
+      },
       ["030"] = {
         name = L["Raid"],
         events = {"ZONE_CHANGED_NEW_AREA"},
@@ -752,6 +780,10 @@ if WOW_PROJECT_ID ~= WOW_PROJECT_MAINLINE then
   DynamicCam.defaults.profile.situations["120"] = nil    -- Dracthyr Soar
   DynamicCam.defaults.profile.situations["130"] = nil    -- Dragon Racing
 
+  DynamicCam.defaults.profile.situations["025"] = nil    -- Delve
+  DynamicCam.defaults.profile.situations["026"] = nil    -- Delve (Outdoors)
+  DynamicCam.defaults.profile.situations["027"] = nil    -- Delve (Combat, Boss)
+  DynamicCam.defaults.profile.situations["028"] = nil    -- Delve (Combat, Trash)
 
 
   if WOW_PROJECT_ID == WOW_PROJECT_CLASSIC then
